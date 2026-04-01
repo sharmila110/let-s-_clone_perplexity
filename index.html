@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Frontend - Perplexity Inspiration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo Section -->
+        <header class="header">
+            <h1 class="logo">perplexity</h1>
+        </header>
+
+        <!-- Command Input Section -->
+        <main class="main-content">
+            <!-- Chat History Area -->
+            <div id="chat-history" class="chat-history"></div>
+
+            <div class="search-section">
+                <div class="input-wrapper">
+                    <textarea id="main-input" placeholder="Type @ for connectors and sources" rows="1"></textarea>
+                    
+                    <div id="file-indicator" class="file-indicator" style="display: none;">
+                        <i data-lucide="file-text"></i>
+                        <span id="file-name">filename.pdf</span>
+                        <button id="remove-file" class="remove-file-btn">&times;</button>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                            <button id="upload-trigger" class="icon-btn" title="Add source (PDF)"><i data-lucide="plus"></i></button>
+                            <button class="pill-btn computer-pill">
+                                <i data-lucide="monitor"></i>
+                                <span>Computer</span>
+                                <i data-lucide="plus" class="small-icon"></i>
+                            </button>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="model-dropdown">
+                                <span>Model</span>
+                                <i data-lucide="chevron-down"></i>
+                            </div>
+                            <button class="icon-btn"><i data-lucide="mic"></i></button>
+                            <button id="send-btn" class="icon-btn audio-btn" title="Send message"><i data-lucide="arrow-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <section class="suggestions-section">
+                <div class="suggestions-card">
+                    <div class="card-header">
+                        <i data-lucide="monitor" class="header-icon"></i>
+                        <span>Try Computer</span>
+                    </div>
+                    
+                    <div class="chips-container">
+                        <button class="chip active">
+                            <i data-lucide="layout-list"></i>
+                            <span>Organise my life</span>
+                        </button>
+                        <button class="chip">
+                            <i data-lucide="eye"></i>
+                            <span>Monitor the situation</span>
+                        </button>
+                        <button class="chip">
+                            <i data-lucide="code"></i>
+                            <span>Create a prototype</span>
+                        </button>
+                        <button class="chip">
+                            <i data-lucide="briefcase"></i>
+                            <span>Build a business plan</span>
+                        </button>
+                    </div>
+
+                    <ul class="prompt-list">
+                        <li class="prompt-item">Plan a trip with full itinerary and bookings</li>
+                        <li class="prompt-item">Build a personal CRM to track my network</li>
+                        <li class="prompt-item">Prepare me for an upcoming meeting</li>
+                        <li class="prompt-item">Triage my inbox and draft responses</li>
+                        <li class="prompt-item">Redesign my schedule around priorities</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
